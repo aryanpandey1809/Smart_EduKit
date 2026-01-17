@@ -1,0 +1,7 @@
+node_modules/ 
+progress.json 
+.env 
+.DS_Store 
+Thumbs.db 
+
+.vercel

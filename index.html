@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartEduKit - AI Learning Assistant</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated particle background canvas -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Floating geometric shapes -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Header with holographic title -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-glow"></div>
+                <i class="fas fa-brain logo-icon"></i>
+            </div>
+            <h1 class="holographic-title">
+                <span class="title-text">SMART</span>
+                <span class="title-text-accent">EDU</span>
+                <span class="title-text">KIT</span>
+            </h1>
+            <p class="subtitle">AI-Powered Learning Assistant</p>
+            
+            <!-- Navigation Pills -->
+            <nav class="nav-pills">
+                <button class="pill active" data-view="dashboard">
+                    <i class="fas fa-home"></i> Dashboard
+                </button>
+                <button class="pill" data-view="progress">
+                    <i class="fas fa-chart-line"></i> Progress
+                </button>
+                <a href="http://localhost:4000/admin" target="_blank" class="pill">
+                    <i class="fas fa-user-shield"></i> Admin
+                </a>
+            </nav>
+        </header>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view active">
+            <!-- Main Control Panel -->
+            <div class="glass-card main-card">
+                <div class="card-glow"></div>
+                <h2 class="card-title">
+                    <i class="fas fa-rocket"></i> Control Center
+                </h2>
+                
+                <!-- Subject Selector -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-graduation-cap"></i> Select Subject
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="subject" class="cyber-select">
+                            <option value="">Choose your subject...</option>
+                            <option value="Mathematics">🔢 Mathematics</option>
+                            <option value="Physics">⚛️ Physics</option>
+                            <option value="Chemistry">🧪 Chemistry</option>
+                            <option value="Biology">🧬 Biology</option>
+                            <option value="Computer Science">💻 Computer Science</option>
+                            <option value="History">📜 History</option>
+                            <option value="Literature">📚 Literature</option>
+                            <option value="Economics">💰 Economics</option>
+                        </select>
+                        <i class="fas fa-chevron-down select-arrow"></i>
+                    </div>
+                </div>
+
+                <!-- Topic Input -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-lightbulb"></i> Enter Topic
+                    </label>
+                    <input 
+                        type="text" 
+                        id="topic" 
+                        class="cyber-input" 
+                        placeholder="e.g., Quantum Mechanics, Photosynthesis..."
+                    >
+                </div>
+
+                <!-- Action Buttons Grid -->
+                <div class="button-grid">
+                    <button id="btn-lesson" class="cyber-btn primary">
+                        <span class="btn-content">
+                            <i class="fas fa-book-open"></i>
+                            <span>Generate Lesson</span>
+                        </span>
+                        <div class="btn-glow"></div>
+                    </button>
+
+                    <button id="btn-test" class="cyber-btn secondary">
+                        <span class="btn-content">
+                            <i class="fas fa-clipboard-question"></i>
+                            <span>Generate Test</span>
+                        </span>
+                        <div class="btn-glow"></div>
+                    </button>
+
+                    <button id="btn-simplify" class="cyber-btn accent">
+                        <span class="btn-content">
+                            <i class="fas fa-monkey"></i>
+                            <span>Monkey Mode</span>
+                        </span>
+                        <div class="btn-glow"></div>
+                    </button>
+
+                    <button id="btn-export" class="cyber-btn info">
+                        <span class="btn-content">
+                            <i class="fas fa-download"></i>
+                            <span>Export CSV</span>
+                        </span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lesson Viewer -->
+            <div id="lesson-viewer" class="glass-card lesson-card hidden">
+                <div class="card-glow"></div>
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-graduation-cap"></i> <span id="lesson-title">Lesson</span>
+                    </h3>
+                    <button class="close-btn" onclick="closeLesson()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="lesson-content" id="lesson-content">
+                    <div class="loading-pulse">
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring"></div>
+                        <i class="fas fa-brain pulse-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Screen -->
+            <div id="test-viewer" class="glass-card test-card hidden">
+                <div class="card-glow"></div>
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-clipboard-check"></i> Knowledge Test
+                    </h3>
+                    <button class="close-btn" onclick="closeTest()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="test-content" class="test-content">
+                    <!-- Questions will be injected here -->
+                </div>
+                <button id="btn-submit-test" class="cyber-btn primary full-width hidden">
+                    <span class="btn-content">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Submit Answers</span>
+                    </span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+
+            <!-- Score Display -->
+            <div id="score-display" class="glass-card score-card hidden">
+                <div class="card-glow"></div>
+                <h3 class="card-title">
+                    <i class="fas fa-trophy"></i> Test Results
+                </h3>
+                <div class="score-meter">
+                    <svg class="circular-meter" viewBox="0 0 200 200">
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00d4ff" />
+                                <stop offset="100%" stop-color="#b537ff" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="meter-bg" cx="100" cy="100" r="85"></circle>
+                        <circle class="meter-fill" cx="100" cy="100" r="85" id="score-circle"></circle>
+                    </svg>
+                    <div class="score-value" id="score-value">0%</div>
+                </div>
+                <p class="score-message" id="score-message"></p>
+                <button class="cyber-btn primary" onclick="closeScore()">
+                    <span class="btn-content">
+                        <i class="fas fa-redo"></i>
+                        <span>New Test</span>
+                    </span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress View -->
+        <div id="progress-view" class="view">
+            <div class="glass-card stats-card">
+                <div class="card-glow"></div>
+                <h2 class="card-title">
+                    <i class="fas fa-chart-bar"></i> Learning Analytics
+                </h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-value" id="stat-topics">0</div>
+                        <div class="stat-label">Topics Studied</div>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-value" id="stat-completed">0</div>
+                        <div class="stat-label">Tests Completed</div>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-value" id="stat-avg">0%</div>
+                        <div class="stat-label">Average Score</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress List -->
+            <div class="glass-card progress-list-card">
+                <div class="card-glow"></div>
+                <h3 class="card-title">
+                    <i class="fas fa-history"></i> Learning History
+                </h3>
+                <div id="progress-list" class="progress-list">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox empty-icon"></i>
+                        <p>No learning data yet. Start your journey!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Monkey Mode Modal -->
+    <div id="monkey-modal" class="modal">
+        <div class="modal-content glass-card">
+            <div class="card-glow"></div>
+            <div class="modal-header">
+                <h3 class="card-title">
+                    <i class="fas fa-monkey"></i> Monkey Mode Explanation
+                </h3>
+                <button class="close-btn" onclick="closeMonkeyModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="monkey-content" id="monkey-content">
+                <div class="loading-pulse">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring"></div>
+                    <i class="fas fa-monkey pulse-icon"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <i class="fas fa-brain spinner-icon"></i>
+        </div>
+        <p class="loading-text">AI Processing...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
